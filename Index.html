@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مناحل الشاهين</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,sans-serif}
+body{background:linear-gradient(180deg,#fffef8,#fff7df);color:#333;line-height:1.8}
+header{background:linear-gradient(135deg,#f7c948,#e69c00);color:#fff;text-align:center;padding:70px 20px;box-shadow:0 6px 22px rgba(0,0,0,.08)}
+header h1{font-size:42px;margin-bottom:10px}
+header p{font-size:18px;max-width:760px;margin:auto}
+.container{width:92%;max-width:1180px;margin:auto;padding:45px 0}
+.intro{text-align:center;margin-bottom:30px;font-size:19px}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.07);transition:.3s;border:1px solid #f5e3a6}
+.card:hover{transform:translateY(-8px)}
+.card h3{color:#b97800;margin-bottom:8px;font-size:23px}
+.price{font-size:28px;color:#ef8b00;font-weight:700;margin-bottom:12px}
+.card ul{padding-right:18px}
+.card li{margin-bottom:5px}
+.order-btn{display:block;margin-top:18px;text-decoration:none;text-align:center;background:#25d366;color:#fff;padding:12px;border-radius:12px;font-size:16px;font-weight:700}
+.contact{margin-top:45px;background:#fff;padding:25px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.contact h2{margin-bottom:15px;color:#b97800}
+.buttons{margin:15px 0;display:flex;flex-wrap:wrap;gap:10px}
+.btn{text-decoration:none;padding:12px 20px;border-radius:10px;color:#fff;font-size:16px;display:inline-block}
+.call{background:#e67e22}
+.whatsapp{background:#25d366}
+form{margin-top:20px}
+input,textarea{width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{background:#f4a300;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer}
+footer{text-align:center;padding:22px;color:#777;font-size:14px}
+</style></head>
+<body><header>
+<h1>🍯 مناحل الشاهين</h1>
+<p>ترحب بكم وتقدم لكم أحدث عروض عسل النحل الطبيعي — قطفة أولى من مناحلنا رأسًا إليك — جودة تستحق الثقة</p>
+</header><div class="container">
+<div class="intro">عسل شاهين لكل المصريين ✨ اختر من بين عروضنا المميزة</div>
+<div class="offers" id="offers"></div><div class="contact">
+<h2>📞 للحجز والاستفسار</h2>
+<p>العرض غير شامل مصاريف الشحن</p>
+<div class="buttons">
+<a class="btn call" href="tel:01158666734">اتصال 01158666734</a>
+<a class="btn call" href="tel:01026364595">اتصال 01026364595</a>
+<a class="btn whatsapp" href="https://wa.me/201158666734" target="_blank">واتساب</a>
+</div>
+<form id="orderForm">
+<input type="text" id="name" placeholder="الاسم" required>
+<input type="tel" id="phone" placeholder="رقم الهاتف" required>
+<textarea id="address" rows="4" placeholder="العنوان بالتفصيل" required></textarea>
+<button type="submit">إرسال الطلب</button>
+</form>
+</div>
+</div><footer>© 2026 مناحل الشاهين - عسل طبيعي بجودة تستحق الثقة</footer><script>
+const phone = '201158666734';
+const offers = [
+{title:'العرض الأول',price:'650 جنيه',items:['4 كيلو زهرة البرسيم 🍀','نص سدر جبلي ⛰️🍯']},
+{title:'العرض الثاني',price:'625 جنيه',items:['4 كيلو زهرة البرسيم 🍀','نص خلطة سحرية 💫']},
+{title:'العرض الثالث',price:'650 جنيه',items:['5 كيلو عسل مشكلين 🍯','زهرة البرسيم','زهرة الموز','زهرة البردقوش','حبة البركة','زهرة الكافور']},
+{title:'عرض المكسرات',price:'550 جنيه',items:['5 نص عسل بالمكسرات 🌰']},
+{title:'العرض الخامس',price:'520 جنيه',items:['4 كيلو زهرة البرسيم 🍀']},
+{title:'عرض الشهد',price:'600 جنيه',items:['نص خلطة سحرية','نص عسل بالمكسرات','ربع سدر جبلي','نص برسيم','نص موز','نص حبة البركة','نص بردقوش']},
+{title:'عرض الحصاد',price:'475 جنيه',items:['نص عسل بالمكسرات','نص برسيم','نص موز','نص بردقوش','نص حبة البركة','نص كافور']},
+{title:'عرض الساحر',price:'425 جنيه',items:['نص عسل بالمكسرات','نص برسيم','نص موز','نص بردقوش','نص حبة البركة']},
+{title:'عرض الصباح',price:'375 جنيه',items:['نص برسيم','نص موز','نص بردقوش','نص حبة البركة','نص كافور']}
+];
+
+const box = document.getElementById('offers');
+offers.forEach(offer=>{
+const text = encodeURIComponent(`السلام عليكم، أريد طلب ${offer.title} بسعر ${offer.price}`);
+const card = document.createElement('div');
+card.className='card';
+card.innerHTML = `
+<h3>${offer.title}</h3>
+<div class="price">${offer.price}</div>
+<ul>${offer.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+<a class="order-btn" target="_blank" href="https://wa.me/${phone}?text=${text}">اطلب الآن عبر واتساب</a>`;
+box.appendChild(card);
+});
+
+document.getElementById('orderForm').addEventListener('submit', function(e){
+e.preventDefault();
+let name = document.getElementById('name').value;
+let phoneNumber = document.getElementById('phone').value;
+let address = document.getElementById('address').value;
+let message = encodeURIComponent(`طلب جديد من مناحل الشاهين\nالاسم: ${name}\nالتليفون: ${phoneNumber}\nالعنوان: ${address}`);
+window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+});
+</script></body>
+</html>
